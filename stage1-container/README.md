@@ -17,15 +17,13 @@ Requires Docker Desktop to be running. From the `stage1-container` folder:
 docker compose up --build
 ```
  
-Open http://127.0.0.1:5000. To stop it, press `Ctrl+C`, then run:
+Open http://127.0.0.1:8080. To stop it, press `Ctrl+C`, then run:
  
 ```bash
 docker compose down
 ```
  
 The database is rebuilt every time the container starts, so every run starts from the same state.
- 
-_nginx is not set up yet; it will be added in front of the app._
  
 ### Without Docker (for quick testing)
  
@@ -67,8 +65,6 @@ pip install flask
  
 **Output:** `app.log`, with one JSON line per request. With Docker it is written to `data/live_logs/app.log` (not committed to Git); without Docker it is written to the `app` folder.
  
-When running in Docker, `src_ip` is currently the Docker network's address (e.g. `172.18.0.1`) rather than the real client. This will be fixed when nginx is added.
- 
 | Field | Meaning |
 |---|---|
 | `ts` | Time of the request (UTC) |
@@ -79,3 +75,7 @@ When running in Docker, `src_ip` is currently the Docker network's address (e.g.
 | `rows_returned` | Number of rows the query returned |
 | `file_served` | File sent by `/download` |
 | `error` | Error message, if any |
+
+`nginx_access.log` (also in `data/live_logs/`): one line per request: time (UTC), client IP, request line, status, bytes sent, user agent, and `sid` cookie.
+
+To give a test run its own source IP, send the header `X-Forwarded-For: 10.0.0.<n>`. Without it, `src_ip` is the Docker gateway (`172.28.0.1`).
