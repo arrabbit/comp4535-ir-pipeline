@@ -1,0 +1,11 @@
+run_id,start_utc,end_utc,label,attack_type,src_ip,target_path,data_exposed
+r01,2026-12-02T16:29:36Z,2026-12-02T16:30:47Z,normal,,10.0.0.11,,
+r02,2026-12-02T16:42:07Z,2026-12-02T16:42:54Z,attack,sqli,10.0.0.12,/search,users: name+email (20 rows)
+r03,2026-12-02T16:51:14Z,2026-12-02T16:52:27Z,attack,sqli,10.0.0.13,/search,users: username+password_md5 (20 rows)
+r04,2026-12-02T16:59:38Z,2026-12-02T17:00:20Z,normal,,10.0.0.14,,
+r05,2026-12-02T17:05:38Z,2026-12-02T17:05:38Z,attack,traversal,10.0.0.15,/download,file: /app/config/secrets.txt
+r06,2026-12-02T17:12:05Z,2026-12-02T17:18:04Z,attack,traversal,10.0.0.16,/download,file: /app/config/secrets.txt; file: /etc/passwd
+r07,2026-12-02T17:22:14Z,2026-12-02T17:22:41Z,normal,,10.0.0.17,,
+r08,2026-12-02T17:28:02Z,2026-12-02T17:33:18Z,attack,session,10.0.0.18,/profile,profile: s.mars (name+email+phone+dept)
+r09,2026-12-02T17:34:59Z,2026-12-02T17:34:59Z,attack,session,10.0.0.19,/profile,profile: s.moon (name+email+phone+dept)
+r10,2026-12-02T17:38:09Z,2026-12-02T17:39:13Z,normal,,10.0.0.20,,
