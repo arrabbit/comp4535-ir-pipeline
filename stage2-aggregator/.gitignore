@@ -1,0 +1,6 @@
+log_aggregator
+log_aggregator.exe
+test_decoder
+test_parser_app
+test_parser_nginx
+test_payload
