@@ -84,6 +84,6 @@ int main(void) {
     test_timestamps();
     test_url_decode();
     test_event_init();
-    printf("All decoder tests passed!\n");
+    printf("Decoder tests passed.\n");
     return 0;
 }
